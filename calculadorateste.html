@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Simples</title>
+</head>
+<body>
+
+    <h2>Calculadora Simples</h2>
+
+    <!-- Campo de exibição -->
+    <input type="text" id="display" value="" readonly>
+
+    <br><br>
+
+    <!-- Linha 1 -->
+    <button type="button" onclick="appendValue('7')">7</button>
+    <button type="button" onclick="appendValue('8')">8</button>
+    <button type="button" onclick="appendValue('9')">9</button>
+    <button type="button" onclick="appendValue('/')">/</button>
+    <br>
+
+    <!-- Linha 2 -->
+    <button type="button" onclick="appendValue('4')">4</button>
+    <button type="button" onclick="appendValue('5')">5</button>
+    <button type="button" onclick="appendValue('6')">6</button>
+    <button type="button" onclick="appendValue('*')">*</button>
+    <br>
+
+    <!-- Linha 3 -->
+    <button type="button" onclick="appendValue('1')">1</button>
+    <button type="button" onclick="appendValue('2')">2</button>
+    <button type="button" onclick="appendValue('3')">3</button>
+    <button type="button" onclick="appendValue('-')">-</button>
+    <br>
+
+    <!-- Linha 4 -->
+    <button type="button" onclick="appendValue('0')">0</button>
+    <button type="button" onclick="appendValue('.')">.</button>
+    <button type="button" onclick="calculateResult()">=</button>
+    <button type="button" onclick="appendValue('+')">+</button>
+    <br><br>
+
+    <!-- Botão de limpar -->
+    <button type="button" onclick="clearDisplay()">C</button>
+
+    <script>
+        // Adiciona valor ao display
+        function appendValue(value) {
+            let display = document.getElementById("display");
+            display.value += value;
+        }
+
+        // Limpa o display
+        function clearDisplay() {
+            document.getElementById("display").value = "";
+        }
+
+        // Calcula o resultado
+        function calculateResult() {
+            let display = document.getElementById("display");
+            try {
+                if (display.value.trim() === "") {
+                    alert("Digite uma expressão para calcular.");
+                    return;
+                }
+                display.value = eval(display.value);
+            } catch (error) {
+                alert("Expressão inválida!");
+            }
+        }
+    </script>
+
+</body>
+</html>
